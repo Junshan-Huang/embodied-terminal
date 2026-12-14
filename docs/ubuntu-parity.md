@@ -27,7 +27,7 @@ The tracked Ghostty revision requires GTK 4.18 and libadwaita 1.7. The Papers 50
 If you already have a DEB, run the following commands from the directory containing it. Substitute the filename of your package. APT resolves runtime dependencies.
 
 ```sh
-sudo apt install ./embodied-terminal_0.1.1~dev.linux12_amd64.deb
+sudo apt install ./embodied-terminal_0.3.0+linux13_amd64.deb
 embodied-terminal
 ```
 
@@ -48,20 +48,24 @@ The script verifies and builds Blueprint 0.20.4, MD4C 0.6, Lasem and Papers 50.3
 
 ### Flatpak
 
-On Ubuntu 24.04, use the GNOME 50 runtime to keep the desktop libraries unchanged. Configure Flathub for the runtime and SDK dependencies.
+The Flatpak uses the GNOME 50 runtime and leaves your desktop libraries unchanged. On Ubuntu, install Flatpak and enable Flathub for your user account.
 
 ```sh
 sudo apt install flatpak openssh-client
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
-If you already have a local bundle, run these commands from its directory.
+> **First-time setup on Ubuntu.** If you just installed Flatpak, [restart your computer](https://flathub.org/en/setup/Ubuntu) before continuing. Logging out and back in may leave background services running with the old settings. If Flatpak was already set up, skip the restart.
+
+Open a terminal in the folder containing the downloaded bundle. Replace the example filename with the one you downloaded.
 
 ```sh
 flatpak install --user flathub org.gnome.Platform//50
-flatpak install --user --bundle --or-update ./Embodied-Terminal-x86_64.flatpak
+flatpak install --user --bundle --or-update ./Embodied-Terminal-0.3.0-linux13-x86_64.flatpak
 flatpak run dev.embodied.terminal
 ```
+
+If the app icon is missing or doesn't open a window, try `flatpak run dev.embodied.terminal` in another terminal. If the command works, check that you've restarted since first installing Flatpak. Routine app updates don't require a restart.
 
 To build the bundle yourself, run the following commands from the repository root. The [manifest](../flatpak/com.mitchellh.ghostty.yml) fetches Zig 0.17.1, MD4C, Lasem and the other pinned dependencies. It retains the upstream filename and installs the app as `dev.embodied.terminal`.
 
@@ -424,4 +428,5 @@ The macOS action dispatcher handles 63 top-level cases. At baseline GTK explicit
 1. Run filtered Zig tests for SSH and action ABI, then the full suite, format checks, Linux helper tests and both Debug and Release builds. Run macOS CI on Apple hardware for shared edits.
 2. Use the eight macOS terminal preview and SSH suites as behavior fixtures. Exercise a real SFTP subsystem and two disposable loopback servers. Include malformed, slow, interrupted and changing files. Verify every route by content, independent of the badge.
 3. Exercise real GTK windows with keyboard, mouse, clipboard, drags, accessibility and screenshots. Repeat on GNOME Wayland and X11, light and dark, normal and high DPI, with and without accelerated rendering. Verify tab switch, split focus and unchanged shell input.
-4. Run a user journey from install through SSH, preview, zoom, save, upload, copy, disconnect, relaunch and upgrade. Record each pass, failure and untested platform separately.
+4. Test a fresh installation. For Flatpak on Ubuntu, include the first-time setup and restart. Launch from the app menu before testing the command line so an existing process cannot mask a startup failure.
+5. Exercise SSH, preview, zoom, save, upload, copy, disconnect, relaunch and upgrade. Record each pass, failure and untested platform separately.

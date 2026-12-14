@@ -87,6 +87,8 @@ Choose one package for your desktop. Both run the native GTK app and use your ho
 | Ubuntu 26.04 amd64 | [Native DEB](docs/ubuntu-parity.md#native-ubuntu-2604-package) | `embodied-terminal` |
 | Ubuntu 24.04 amd64 or another compatible x86-64 Flatpak host | [Flatpak with GNOME 50](docs/ubuntu-parity.md#flatpak) | `flatpak run dev.embodied.terminal` |
 
+> **First time installing Flatpak on Ubuntu?** Restart your computer once after setting up Flatpak. Until then, the app icon may be missing or may not open a window. Routine app updates don't require a restart.
+
 The Linux packages are available to build from source. The [Linux guide](docs/ubuntu-parity.md) also covers installing a local package, updates, X11 and Wayland. To upload files, right-click a pane and choose **Upload Files…** or drag files onto it. Hold Alt while dropping to paste local paths.
 
 ### Try a preview

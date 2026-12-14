@@ -87,6 +87,8 @@ Markdown 支持 `$x^2$` 这样的行内公式，以及用 `$$…$$` 或 `\[…\]
 | Ubuntu 26.04 amd64 | [原生 DEB](docs/ubuntu-parity.md#native-ubuntu-2604-package) | `embodied-terminal` |
 | Ubuntu 24.04 amd64 或其他支持 Flatpak 的兼容 x86-64 系统 | [使用 GNOME 50 运行时的 Flatpak](docs/ubuntu-parity.md#flatpak) | `flatpak run dev.embodied.terminal` |
 
+> **在 Ubuntu 上首次配置好 Flatpak 后，请重启一次电脑。** 否则，应用菜单中可能找不到 Embodied Terminal，或者点击图标后没有窗口出现。以后更新应用通常无需重启。
+
 Linux 安装包可从源码构建。[Linux 指南](docs/ubuntu-parity.md) 还介绍了本地安装包的使用、更新方式和 X11、Wayland 下的窗口行为。要上传文件，右键单击窗格，选择 **Upload Files…**，也可以直接拖入文件。按住 Alt 拖放可粘贴本地路径。
 
 ### 试用预览
