@@ -497,17 +497,34 @@ def exercise(out, fixture):
     assert Path(local.read_text()).read_bytes() == fixture.read_bytes()
     print("Verified local drop with a space in the filename")
 
-    with servers(out) as (config, _):
+    with servers(out) as (config, port):
         click(0)
         local_pid = marker("echo $$")
         remote = config.parent / "remote"
         remote.mkdir()
         (remote / "remote.txt").write_text("Text from the final host.\n")
         returned = out / "returned"
-        after_logout = f" && echo $$ > {shlex.quote(str(returned))}"
-        shell(f"ssh -F {shlex.quote(str(config))} robot" + after_logout)
-        shown("robot")
-        time.sleep(1)
+
+        def connect(client):
+            returned.unlink(missing_ok=True)
+            # Record the original shell and SSH status even on a failed connection.
+            shell(f"{client} -F {shlex.quote(str(config))} robot; "
+                  f"printf '%s %s\\n' \"$$\" \"$?\" > {shlex.quote(str(returned))}")
+            shown("robot")
+            assert marker('echo "port=${SSH_CONNECTION##* }"') == f"port={port}", client
+
+        def disconnect(client):
+            # A bare exit can inherit the status of an unrelated login command.
+            shell("exit 0")
+            result = wait(lambda: returned.exists() and returned.read_text().strip(),
+                          f"{client} to return to the local shell")
+            pid, status = result.split()
+            print(f"{client} returned to shell {pid} with status {status}")
+            assert pid == local_pid, f"{client} returned to shell {pid}, expected {local_pid}"
+            assert status == "0", f"{client} exited with status {status}"
+            wait(lambda: not find("robot"), f"{client} disconnect")
+
+        connect("ssh")
         assert marker(f"cd {shlex.quote(str(remote))} && pwd") == str(remote)
         check_idle()
         shown("robot")
@@ -604,18 +621,12 @@ def exercise(out, fixture):
         capture("remote-image.png")
         button("Close preview")
         click(0)
-        shell("exit")
-        wait(lambda: returned.exists() and returned.read_text().strip() == local_pid, "original shell")
-        wait(lambda: not find("robot"), "disconnect")
+        disconnect("ssh")
         print("Verified upload bytes, copied path, remote image preview and disconnect")
 
-        returned.unlink()
-        shell(f"/usr/bin/ssh -F {shlex.quote(str(config))} robot" + after_logout)
-        shown("robot")
+        connect("/usr/bin/ssh")
         check_idle()
-        shell("exit")
-        wait(lambda: returned.exists() and returned.read_text().strip() == local_pid, "original shell")
-        wait(lambda: not find("robot"), "direct SSH disconnect")
+        disconnect("/usr/bin/ssh")
         check_idle()
         print("Verified direct SSH and idle local and remote panes without repeated host commands")
 
