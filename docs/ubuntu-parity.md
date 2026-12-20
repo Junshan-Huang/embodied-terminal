@@ -6,34 +6,44 @@ For the Apple Silicon app, see [macOS installation](../README.md#macos).
 
 ## Choose an installation
 
-The native DEB and Flatpak both run the GTK app and use your host shell and OpenSSH. Choose one per desktop account. They share a desktop file ID and D-Bus name, so parallel installs can make launchers and desktop activation ambiguous.
+Download the package for your system from the [v0.3.0 release](https://github.com/Junshan-Huang/embodied-terminal/releases/tag/v0.3.0). Install only one per desktop account. The packages share a desktop ID and D-Bus name. All use your host shell and OpenSSH.
 
-The instructions below cover both local packages and source builds. To build from source, start from the repository root on your chosen branch. For a fresh checkout, run
+| Target | Install | Start |
+| --- | --- | --- |
+| Ubuntu 24.04 LTS amd64 | [24.04 DEB](#native-ubuntu-2404-package) | `embodied-terminal` |
+| Ubuntu 26.04 amd64 | [26.04 DEB](#native-ubuntu-2604-package) | `embodied-terminal` |
+| Compatible x86-64 Linux systems | [Flatpak](#flatpak) with GNOME 50 | `flatpak run dev.embodied.terminal` |
+
+Run installation commands in the download directory. To update, download the newer package for the same system and substitute its filename.
+
+### Native Ubuntu 24.04 package
+
+Choose the file containing `~ubuntu24.04.1`. This build bundles newer GTK and libadwaita libraries in the application directory and leaves Ubuntu's desktop libraries intact. You can open the DEB in App Center or use APT.
 
 ```sh
-git clone https://github.com/Junshan-Huang/embodied-terminal.git
-cd embodied-terminal
+sudo apt install ./embodied-terminal_0.3.0+linux15~ubuntu24.04.1_amd64.deb
+embodied-terminal
 ```
 
-| Target | Install | Start | Updates |
-| --- | --- | --- | --- |
-| Ubuntu 26.04 amd64 | [Native DEB](#native-ubuntu-2604-package) | `embodied-terminal` | Install a newer DEB with APT |
-| Ubuntu 24.04 amd64 and other compatible Flatpak hosts | [Flatpak](#flatpak) with the GNOME 50 runtime | `flatpak run dev.embodied.terminal` | Configured Flatpak origin or a newer local bundle |
-
-The tracked Ghostty revision requires GTK 4.18 and libadwaita 1.7. The Papers 50 reader uses libadwaita 1.8 or later and Poppler 25.07 or later for the native GTK 4 PDF view. Ubuntu 24.04 ships GTK 4.14 and libadwaita 1.5. Keep those system libraries intact. The native package targets Ubuntu 26.04 and its library ABIs. A different Debian or Ubuntu release needs its own dependency check and build. Local builds do not configure a public update repository.
+The source build script below targets Ubuntu 26.04. The 24.04 release package uses a separate compatibility patch.
 
 ### Native Ubuntu 26.04 package
 
 If you already have a DEB, run the following commands from the directory containing it. Substitute the filename of your package. APT resolves runtime dependencies.
 
 ```sh
-sudo apt install ./embodied-terminal_0.3.0+linux13_amd64.deb
+sudo apt install ./embodied-terminal_0.3.0+linux15_amd64.deb
 embodied-terminal
 ```
 
 The executable and shell resources live under `/usr/lib/embodied-terminal`. An existing Ghostty installation can keep its own files.
 
-For a build from source, put Zig 0.17.1 on PATH and run from the repository root.
+To build on Ubuntu 26.04, put Zig 0.17.1 on PATH. Run the build commands from the repository root. For a fresh checkout, run
+
+```sh
+git clone https://github.com/Junshan-Huang/embodied-terminal.git
+cd embodied-terminal
+```
 
 ```sh
 sudo apt install build-essential curl pkg-config cmake meson ninja-build gettext patchelf flex bison \
@@ -61,7 +71,7 @@ Open a terminal in the folder containing the downloaded bundle. Replace the exam
 
 ```sh
 flatpak install --user flathub org.gnome.Platform//50
-flatpak install --user --bundle --or-update ./Embodied-Terminal-0.3.0-linux13-x86_64.flatpak
+flatpak install --user --bundle --or-update ./Embodied-Terminal-0.3.0-linux15-x86_64.flatpak
 flatpak run dev.embodied.terminal
 ```
 
@@ -309,7 +319,7 @@ If you test a separate Flatpak installation, start its own session bus with a pr
 
 The reference is macOS at `b4a63ef44`, fourteen commits after v0.1.1. This is a behavior inventory and acceptance plan. The baseline below is historical, before the Linux port. Passing an action dispatch check alone does not establish UI parity.
 
-The Ubuntu 24.04.3 test machine has GTK 4.14 and libadwaita 1.5. The tree requires 4.18 and 1.7. Use the GNOME 50 Flatpak runtime for Ubuntu 24.04. Keep the PTY, SSH executable, aliases, keys, agent and control sockets on the host. Keep the desktop UI in GTK and reuse the Zig terminal core.
+The Ubuntu 24.04.3 test machine has GTK 4.14 and libadwaita 1.5. The tree requires 4.18 and 1.7. The original tests used the GNOME 50 Flatpak runtime. The v0.3.0 release also provides a dedicated Ubuntu 24.04 DEB. Keep the PTY, SSH executable, aliases, keys, agent and control sockets on the host. Keep the desktop UI in GTK and reuse the Zig terminal core.
 
 At baseline the release build and 88 filtered Zig tests passed with Zig 0.17.1 and the Flatpak host permission. On an isolated X11 desktop, two editable labels, focus, the default TERM, local drops and SSH labels worked. Two loopback OpenSSH servers confirmed direct, ProxyJump and delegated logins. Copying PNG, MP4, Markdown, Swift, display math and an SSH path produced no preview. Dropping on SSH pasted the local path. These negative checks must become positive tests.
 

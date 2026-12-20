@@ -26,7 +26,7 @@
 
 ### 复制路径即可预览
 
-在本地或 SSH 窗格中选中文件路径并复制，预览就会在鼠标旁打开，键盘焦点留在终端。也可以点击 OSC 8 `file://` 链接预览支持的文件。
+在本地或 SSH 窗格中选中文件路径并复制，预览就会在鼠标旁打开，键盘焦点留在终端。Linux 识别到支持的路径后会立即打开预览窗口，加载时显示旋转指示器。也可以点击 OSC 8 `file://` 链接预览支持的文件。
 
 | 操作 | macOS | Linux |
 | --- | --- | --- |
@@ -76,26 +76,27 @@ Markdown 支持 `$x^2$` 这样的行内公式，以及用 `$$…$$` 或 `\[…\]
 
 ### macOS
 
-从 [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases/latest) 下载 Apple Silicon 版 DMG，打开后将 **Embodied Terminal** 拖入**应用程序**。更新时，选择 **Embodied Terminal → Check for Updates…**。如果没有这个菜单项，请手动安装一次最新 DMG。
+在运行 macOS 13 或更高版本的 Apple Silicon Mac 上，从 [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases/latest) 下载 DMG，打开后将 **Embodied Terminal** 拖入**应用程序**。更新时，选择 **Embodied Terminal → Check for Updates…**。如果没有这个菜单项，请手动安装一次最新 DMG。
 
 ### Linux
 
-请选择一种安装方式。两种包都运行原生 GTK 应用，使用本机的 shell、OpenSSH 配置和 SSH agent。
+从 [v0.3.0 发布页](https://github.com/Junshan-Huang/embodied-terminal/releases/tag/v0.3.0) 下载与你的系统匹配的安装包。每个用户只安装一种，避免应用菜单启动其他版本。三个包都使用本机的 shell、OpenSSH 配置和 SSH agent。
 
-| 系统 | 构建与安装 | 启动命令 |
+| 系统 | 安装说明 | 启动命令 |
 | --- | --- | --- |
-| Ubuntu 26.04 amd64 | [原生 DEB](docs/ubuntu-parity.md#native-ubuntu-2604-package) | `embodied-terminal` |
-| Ubuntu 24.04 amd64 或其他支持 Flatpak 的兼容 x86-64 系统 | [使用 GNOME 50 运行时的 Flatpak](docs/ubuntu-parity.md#flatpak) | `flatpak run dev.embodied.terminal` |
+| Ubuntu 24.04 LTS amd64 | [24.04 专用 DEB](docs/ubuntu-parity.md#native-ubuntu-2404-package)，文件名包含 `~ubuntu24.04.1` | `embodied-terminal` |
+| Ubuntu 26.04 amd64 | [26.04 DEB](docs/ubuntu-parity.md#native-ubuntu-2604-package)，文件名以 `+linux15_amd64.deb` 结尾 | `embodied-terminal` |
+| 支持 Flatpak 的 x86-64 系统 | [Flatpak 和 GNOME 50 运行时](docs/ubuntu-parity.md#flatpak) | `flatpak run dev.embodied.terminal` |
 
 > **在 Ubuntu 上首次配置好 Flatpak 后，请重启一次电脑。** 否则，应用菜单中可能找不到 Embodied Terminal，或者点击图标后没有窗口出现。以后更新应用通常无需重启。
 
-Linux 安装包可从源码构建。[Linux 指南](docs/ubuntu-parity.md) 还介绍了本地安装包的使用、更新方式和 X11、Wayland 下的窗口行为。要上传文件，右键单击窗格，选择 **Upload Files…**，也可以直接拖入文件。按住 Alt 拖放可粘贴本地路径。
+[Linux 指南](docs/ubuntu-parity.md) 还介绍了本地安装包的使用、更新方式和 X11、Wayland 下的窗口行为。要上传文件，右键单击窗格，选择 **Upload Files…**，也可以直接拖入文件。按住 Alt 拖放可粘贴本地路径。
 
 ### 试用预览
 
 运行 `ssh your-host`，选中图片或视频路径并复制。要在本地测试，可在本仓库根目录运行 `printf '%s\n' "$PWD/README.md"`，再复制输出的路径。
 
-两个平台的主题、字体和快捷键均沿用 [Ghostty 的配置选项](https://ghostty.org/docs)。本文介绍当前源码中的功能，部分功能可能会在下一个发行版中提供。
+两个平台的主题、字体和快捷键均沿用 [Ghostty 的配置选项](https://ghostty.org/docs)。以上安装说明适用于 v0.3.0。
 
 ## SSH 配置
 

@@ -33,7 +33,7 @@ Select a path in a local or SSH pane and copy it. The preview opens beside your 
 | Copy a selection and preview a path or formula | <kbd>⌘</kbd>+<kbd>C</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (recommended) |
 | Change automatic previews and file types | **Settings → Media Preview** | Right-click a pane → **Preview Settings…** |
 
-On Linux, use **Ctrl+Shift+C** to copy. **Ctrl+C** also copies selected text, but if the selection is empty it sends an interrupt to the running command.
+On Linux, copying a supported path opens the preview immediately. A spinner appears while the file loads. Use **Ctrl+Shift+C** to copy. **Ctrl+C** also copies selected text, but if the selection is empty it sends an interrupt to the running command.
 
 | Type | Formats |
 | --- | --- |
@@ -76,26 +76,27 @@ Each pane shows its SSH host above the prompt, and you can add a title of your o
 
 ### macOS
 
-Download the Apple Silicon DMG from [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases/latest), open it and drag **Embodied Terminal** into **Applications**. To update, use **Embodied Terminal → Check for Updates…**. If the menu item is missing, install the latest DMG once.
+On Apple Silicon with macOS 13 or later, download the DMG from [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases/latest), open it and drag **Embodied Terminal** into **Applications**. To update, use **Embodied Terminal → Check for Updates…**. If the menu item is missing, install the latest DMG once.
 
 ### Linux
 
-Choose one package for your desktop. Both run the native GTK app and use your host shell, OpenSSH configuration and SSH agent.
+Download one package from the [v0.3.0 release](https://github.com/Junshan-Huang/embodied-terminal/releases/tag/v0.3.0). Install only one per user account so the desktop launcher opens the intended version. All three use your host shell, OpenSSH configuration and SSH agent.
 
-| System | Build and install | Launch |
+| System | Installation guide | Launch |
 | --- | --- | --- |
-| Ubuntu 26.04 amd64 | [Native DEB](docs/ubuntu-parity.md#native-ubuntu-2604-package) | `embodied-terminal` |
-| Ubuntu 24.04 amd64 or another compatible x86-64 Flatpak host | [Flatpak with GNOME 50](docs/ubuntu-parity.md#flatpak) | `flatpak run dev.embodied.terminal` |
+| Ubuntu 24.04 LTS amd64 | [24.04 DEB](docs/ubuntu-parity.md#native-ubuntu-2404-package) with `~ubuntu24.04.1` in the filename | `embodied-terminal` |
+| Ubuntu 26.04 amd64 | [26.04 DEB](docs/ubuntu-parity.md#native-ubuntu-2604-package) ending in `+linux15_amd64.deb` | `embodied-terminal` |
+| Compatible x86-64 Linux systems | [Flatpak with GNOME 50](docs/ubuntu-parity.md#flatpak) | `flatpak run dev.embodied.terminal` |
 
 > **First time installing Flatpak on Ubuntu?** Restart your computer once after setting up Flatpak. Until then, the app icon may be missing or may not open a window. Routine app updates don't require a restart.
 
-The Linux packages are available to build from source. The [Linux guide](docs/ubuntu-parity.md) also covers installing a local package, updates, X11 and Wayland. To upload files, right-click a pane and choose **Upload Files…** or drag files onto it. Hold Alt while dropping to paste local paths.
+The [Linux guide](docs/ubuntu-parity.md) covers updates and window behavior on X11 and Wayland. To upload files, right-click a pane and choose **Upload Files…** or drag files onto it. Hold Alt while dropping to paste local paths.
 
 ### Try a preview
 
 Run `ssh your-host`, select the path of an image or video and copy it. For a local test, run `printf '%s\n' "$PWD/README.md"` from a checkout of this repository and copy the printed path.
 
-Both apps use [Ghostty configuration options](https://ghostty.org/docs) for themes, fonts and key bindings. This README describes the source tree. Features can appear here before the next packaged release.
+Both apps use [Ghostty configuration options](https://ghostty.org/docs) for themes, fonts and key bindings. The installation instructions above cover v0.3.0.
 
 ## SSH setup
 
