@@ -11,7 +11,7 @@ The native DEB and Flatpak both run the GTK app and use your host shell and Open
 The instructions below cover both local packages and source builds. To build from source, start from the repository root on your chosen branch. For a fresh checkout, run
 
 ```sh
-git clone https://github.com/ctbfl/embodied-terminal.git
+git clone https://github.com/Junshan-Huang/embodied-terminal.git
 cd embodied-terminal
 ```
 

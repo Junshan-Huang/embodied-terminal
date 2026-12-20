@@ -3,7 +3,7 @@ import SwiftUI
 struct AboutView: View {
     @Environment(\.openURL) private var openURL
 
-    private static let projectURL = URL(string: "https://github.com/ctbfl/embodied-terminal")!
+    private static let projectURL = URL(string: "https://github.com/Junshan-Huang/embodied-terminal")!
     private static let ghosttyDocsURL = URL(string: "https://ghostty.org/docs")!
     private static let ghosttyRepoURL = URL(string: "https://github.com/ghostty-org/ghostty")!
 

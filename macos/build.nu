@@ -37,7 +37,7 @@ def main [
         [
             "CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO"
             "INFOPLIST_PREPROCESSOR_DEFINITIONS=EMBODIED_ENABLE_UPDATES=1"
-            "EMBODIED_UPDATE_FEED_URL=https://github.com/ctbfl/embodied-terminal/releases/latest/download/appcast.xml"
+            "EMBODIED_UPDATE_FEED_URL=https://github.com/Junshan-Huang/embodied-terminal/releases/latest/download/appcast.xml"
             $"EMBODIED_UPDATE_PUBLIC_KEY=($update_public_key)"
         ]
     }

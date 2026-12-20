@@ -2068,7 +2068,7 @@ pub const Window = extern struct {
     ) callconv(.c) void {
         const name = "Embodied Terminal";
         const icon = @import("../build/info.zig").application_id;
-        const website = "https://github.com/ctbfl/embodied-terminal";
+        const website = "https://github.com/Junshan-Huang/embodied-terminal";
 
         adw.showAboutDialog(
             self.as(gtk.Widget),

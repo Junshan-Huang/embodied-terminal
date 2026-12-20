@@ -3,9 +3,9 @@
   <id>@APPID@</id>
   <launchable type="desktop-id">@APPID@.desktop</launchable>
   <name>@NAME@</name>
-  <url type="homepage">https://github.com/ctbfl/embodied-terminal</url>
-  <url type="help">https://github.com/ctbfl/embodied-terminal#readme</url>
-  <url type="vcs-browser">https://github.com/ctbfl/embodied-terminal</url>
+  <url type="homepage">https://github.com/Junshan-Huang/embodied-terminal</url>
+  <url type="help">https://github.com/Junshan-Huang/embodied-terminal#readme</url>
+  <url type="vcs-browser">https://github.com/Junshan-Huang/embodied-terminal</url>
   <summary>Work in local and SSH terminals with file previews and uploads</summary>
   <metadata_license>MIT</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
@@ -33,7 +33,7 @@
 
   <releases>
     <release version="0.1.1" date="2026-12-07">
-      <url type="details">https://github.com/ctbfl/embodied-terminal/releases/tag/v0.1.1</url>
+      <url type="details">https://github.com/Junshan-Huang/embodied-terminal/releases/tag/v0.1.1</url>
     </release>
   </releases>
 </component>

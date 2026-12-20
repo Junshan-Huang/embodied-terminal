@@ -76,7 +76,7 @@ Markdown 支持 `$x^2$` 这样的行内公式，以及用 `$$…$$` 或 `\[…\]
 
 ### macOS
 
-从 [GitHub Releases](https://github.com/ctbfl/embodied-terminal/releases/latest) 下载 Apple Silicon 版 DMG，打开后将 **Embodied Terminal** 拖入**应用程序**。更新时，选择 **Embodied Terminal → Check for Updates…**。如果没有这个菜单项，请手动安装一次最新 DMG。
+从 [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases/latest) 下载 Apple Silicon 版 DMG，打开后将 **Embodied Terminal** 拖入**应用程序**。更新时，选择 **Embodied Terminal → Check for Updates…**。如果没有这个菜单项，请手动安装一次最新 DMG。
 
 ### Linux
 
@@ -140,7 +140,7 @@ open "macos/build/ReleaseLocal/Embodied Terminal.app"
 
 运行 `macos/build.nu --action test` 执行 macOS 单元测试。
 
-使用 `python3 macos/install.py` 安装本地构建。安装器需要 Apple Development 签名身份，默认将应用安装到 `/Applications/Embodied Terminal.app`，让 Dock 快捷方式在更新后仍可使用。若本机已有改名前的版本，安装器会在原位置更新。更新包可从 [GitHub Releases](https://github.com/ctbfl/embodied-terminal/releases) 下载。
+使用 `python3 macos/install.py` 安装本地构建。安装器需要 Apple Development 签名身份，默认将应用安装到 `/Applications/Embodied Terminal.app`，让 Dock 快捷方式在更新后仍可使用。若本机已有改名前的版本，安装器会在原位置更新。更新包可从 [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases) 下载。
 
 [贡献指南](CONTRIBUTING.md) 介绍了项目如何跟进 Ghostty 上游。
 

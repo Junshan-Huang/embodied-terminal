@@ -76,7 +76,7 @@ Each pane shows its SSH host above the prompt, and you can add a title of your o
 
 ### macOS
 
-Download the Apple Silicon DMG from [GitHub Releases](https://github.com/ctbfl/embodied-terminal/releases/latest), open it and drag **Embodied Terminal** into **Applications**. To update, use **Embodied Terminal → Check for Updates…**. If the menu item is missing, install the latest DMG once.
+Download the Apple Silicon DMG from [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases/latest), open it and drag **Embodied Terminal** into **Applications**. To update, use **Embodied Terminal → Check for Updates…**. If the menu item is missing, install the latest DMG once.
 
 ### Linux
 
@@ -140,7 +140,7 @@ A fresh Xcode installation also needs the Metal Toolchain. If `xcrun --sdk macos
 
 Run the macOS unit tests with `macos/build.nu --action test`.
 
-To install a local build, run `python3 macos/install.py`. The installer needs an Apple Development signing identity and places the app at `/Applications/Embodied Terminal.app`, so Dock shortcuts keep working. If you have an installation from before the rename, it updates that copy in place. Updates are available from [GitHub Releases](https://github.com/ctbfl/embodied-terminal/releases).
+To install a local build, run `python3 macos/install.py`. The installer needs an Apple Development signing identity and places the app at `/Applications/Embodied Terminal.app`, so Dock shortcuts keep working. If you have an installation from before the rename, it updates that copy in place. Updates are available from [GitHub Releases](https://github.com/Junshan-Huang/embodied-terminal/releases).
 
 ### Prepare a macOS in-app update
 
@@ -154,7 +154,7 @@ macos/build.nu --configuration Release --arch arm64 --version "$version" --build
 Sign with Developer ID, notarize, and staple the final DMG before generating the appcast. Put the completed DMG in a fresh release directory and generate its signed update feed with Sparkle.
 
 ```sh
-repo_url=https://github.com/ctbfl/embodied-terminal
+repo_url=https://github.com/Junshan-Huang/embodied-terminal
 tag="v$version"
 "$sparkle_bin/generate_appcast" --account dev.embodied.terminal --maximum-deltas 0 \
   --download-url-prefix "$repo_url/releases/download/$tag/" \
