@@ -426,7 +426,7 @@ static void build(Preview *v) {
     g_signal_connect(drag, "drag-begin", G_CALLBACK(begin_drag), v);
     g_signal_connect(drag, "drag-update", G_CALLBACK(drag_panel), v);
     gtk_widget_add_controller(v->handle, GTK_EVENT_CONTROLLER(drag));
-    v->subtitle = gtk_label_new("Local");
+    v->subtitle = gtk_label_new("Loading…");
     gtk_widget_add_css_class(v->subtitle, "dim-label");
     gtk_label_set_ellipsize(GTK_LABEL(v->subtitle), PANGO_ELLIPSIZE_MIDDLE);
     gtk_label_set_max_width_chars(GTK_LABEL(v->subtitle), 14);
@@ -449,13 +449,12 @@ static void build(Preview *v) {
     gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(gesture), GTK_PHASE_CAPTURE);
     g_signal_connect(gesture, "released", G_CALLBACK(click), v);
     gtk_widget_add_controller(v->content, GTK_EVENT_CONTROLLER(gesture));
-    if (v->explicit_link) {
-        GtkWidget *spinner = gtk_spinner_new();
-        gtk_widget_set_halign(spinner, GTK_ALIGN_CENTER);
-        gtk_widget_set_valign(spinner, GTK_ALIGN_CENTER);
-        gtk_spinner_start(GTK_SPINNER(spinner));
-        preview_replace(v, spinner);
-    }
+    GtkWidget *spinner = gtk_spinner_new();
+    gtk_widget_set_size_request(spinner, 32, 32);
+    gtk_widget_set_halign(spinner, GTK_ALIGN_CENTER);
+    gtk_widget_set_valign(spinner, GTK_ALIGN_CENTER);
+    gtk_spinner_start(GTK_SPINNER(spinner));
+    preview_replace(v, spinner);
     gtk_widget_set_cursor_from_name(v->handle, "move");
     gtk_widget_set_focusable(v->card, TRUE);
     GtkEventController *keys = gtk_event_controller_key_new();
@@ -591,17 +590,18 @@ static void loaded(GObject *obj, GAsyncResult *res, gpointer data) {
             preview_error(v, err->message);
         goto end;
     }
-    if (!pane_root(v->pane) || (!v->explicit_link && (!pane_focused(v->pane) || !ok))) {
+    // Expanding the loading panel transfers focus away from the terminal.
+    if (!pane_root(v->pane) ||
+        (!v->explicit_link && (!ok || (!v->expanded && !pane_focused(v->pane))))) {
         preview_close(v->pane);
         goto end;
     }
-    if (!v->card) build(v);
+    gtk_label_set_text(GTK_LABEL(v->subtitle), *v->session.alias ? session_host(&v->session) : "Local");
     if (!ok) {
         preview_error(v, err->message);
         goto end;
     }
     v->loaded = TRUE;
-    if (*v->session.alias) gtk_label_set_text(GTK_LABEL(v->subtitle), session_host(&v->session));
     if (v->kind == PDF) {
         preview_replace(v, v->pdf->reader(v->document, v->controls));
     } else if (v->kind == IMAGE || v->kind == AUDIO || v->kind == VIDEO)
@@ -651,9 +651,10 @@ void preview_open(Pane *p, const char *path, Kind kind, gboolean local, gboolean
     v->kind = kind;
     v->explicit_link = explicit_link;
     v->local = local;
-    g_object_get(p->surface, "pwd", &v->pwd, NULL);
+    if (kind != FORMULA && !g_path_is_absolute(path) && !g_str_has_prefix(path, "~/"))
+        g_object_get(p->surface, "pwd", &v->pwd, NULL);
     anchor_panels(v);
-    if (explicit_link) build(v);
+    build(v);
     start_load(v);
 }
 

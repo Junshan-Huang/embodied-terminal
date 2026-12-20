@@ -682,6 +682,57 @@ static void decoder(void) {
     image_clear(&img);
 }
 
+static void loading_preview(void) {
+    GtkWindow *window = GTK_WINDOW(gtk_window_new());
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_window_set_child(window, box);
+    Pane *a = g_atomic_rc_box_new0(Pane);
+    Pane *b = g_atomic_rc_box_new0(Pane);
+    panes = g_list_append(panes, a);
+    panes = g_list_append(panes, b);
+    for (GList *it = panes; it; it = it->next) {
+        Pane *p = it->data;
+        p->surface = p->render = gtk_entry_new();
+        gtk_box_append(GTK_BOX(box), p->render);
+    }
+    gtk_window_present(window);
+    g_autofree char *path = g_canonicalize_filename("README.md", NULL);
+    preview_open(a, path, HIDDEN, TRUE, FALSE);
+    g_assert_null(a->preview);
+    preview_open(a, path, TEXT, TRUE, FALSE);
+    g_assert_nonnull(a->preview);
+    g_assert_true(gtk_widget_get_visible(a->preview->popup));
+    g_assert_true(gtk_spinner_get_spinning(GTK_SPINNER(a->preview->view)));
+    g_autoptr(GCancellable) first = g_object_ref(a->preview->stop);
+    // Hold the second completion until the user expands the loading panel.
+    g_autoptr(GMainContext) tasks = g_main_context_new();
+    g_main_context_push_thread_default(tasks);
+    preview_open(b, path, TEXT, TRUE, FALSE);
+    g_main_context_pop_thread_default(tasks);
+    g_assert_null(a->preview);
+    g_assert_true(g_cancellable_is_cancelled(first));
+    g_assert_nonnull(b->preview);
+    g_assert_true(gtk_spinner_get_spinning(GTK_SPINNER(b->preview->view)));
+    g_signal_emit_by_name(b->preview->expand, "clicked");
+    gint64 deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
+    while (!preview_expanded(b)) {
+        g_assert_true(g_get_monotonic_time() < deadline);
+        g_main_context_iteration(NULL, FALSE);
+    }
+    while (!b->preview->loaded) {
+        g_assert_true(g_get_monotonic_time() < deadline);
+        g_main_context_iteration(tasks, FALSE);
+        g_usleep(1000);
+        g_assert_nonnull(b->preview);
+    }
+    g_assert_true(GTK_IS_SCROLLED_WINDOW(b->preview->view));
+    preview_close(b);
+    g_clear_pointer(&panes, g_list_free);
+    pane_unref(a);
+    pane_unref(b);
+    gtk_window_destroy(window);
+}
+
 int main(void) {
     g_autofree char *config = g_dir_make_tmp("document-settings-XXXXXX", NULL);
     g_assert_nonnull(config);
@@ -690,6 +741,7 @@ int main(void) {
     g_object_set(gtk_settings_get_default(), "gtk-enable-animations", FALSE, NULL);
     gtk_source_language_manager_prepend_search_path(gtk_source_language_manager_get_default(),
                                                     "src/apprt/gtk/embodied");
+    loading_preview();
     const char *literal = "你好\n\n$x$ **literal**\n";
     g_autoptr(GtkTextView) plain = render("text", literal);
     GtkTextBuffer *plain_buffer = gtk_text_view_get_buffer(plain);
